@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-deep:    #050810;
+  --bg-surface: #0c1120;
+  --bg-card:    #111827;
+  --border:     #1e2d47;
+  --blue-glow:  #2563eb;
+  --blue-mid:   #3b82f6;
+  --blue-light: #93c5fd;
+  --cream:      #f5f0e8;
+  --cream-dim:  #c8bfaf;
+  --text-muted: #64748b;
+}
+
+@theme inline {
+  --color-bg-deep:    var(--bg-deep);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-card:    var(--bg-card);
+  --color-border:     var(--border);
+  --color-blue-glow:  var(--blue-glow);
+  --color-blue-mid:   var(--blue-mid);
+  --color-blue-light: var(--blue-light);
+  --color-cream:      var(--cream);
+  --color-cream-dim:  var(--cream-dim);
+  --color-muted:      var(--text-muted);
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--blue-glow);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+.font-display { font-family: var(--font-display); }
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--blue-light) 60%, var(--blue-mid) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Blue glow utility */
+.glow-blue {
+  box-shadow: 0 0 40px rgba(37, 99, 235, 0.35), 0 0 80px rgba(37, 99, 235, 0.1);
+}
+
+/* Glass card */
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
